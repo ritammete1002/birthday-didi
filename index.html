@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Didi ❤️</title>
+
+<style>
+
+/* =========================
+   BASIC
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3, #c471ed);
+    color: white;
+}
+
+
+/* =========================
+   PAGE SYSTEM
+========================= */
+
+.page {
+    position: absolute;
+    width: 100%;
+    height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: scale(1.08);
+
+    transition:
+        opacity 0.9s ease,
+        transform 0.9s ease,
+        visibility 0.9s;
+}
+
+.page.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+}
+
+
+/* =========================
+   CARD
+========================= */
+
+.card {
+    width: 95%;
+    max-width: 650px;
+
+    padding: 35px 25px;
+
+    text-align: center;
+
+    border-radius: 35px;
+
+    background: rgba(255,255,255,0.15);
+
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255,255,255,0.3);
+
+    box-shadow:
+        0 25px 60px rgba(70,0,50,0.35);
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+@keyframes cardFloat {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+
+/* =========================
+   HEADER FONTS
+========================= */
+
+h1 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(35px, 8vw, 65px);
+
+    margin-bottom: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 1px;
+
+    text-shadow:
+        0 5px 20px rgba(100,0,50,0.4);
+}
+
+h2 {
+    font-family: Georgia, "Times New Roman", serif;
+
+    font-size: clamp(27px, 6vw, 45px);
+
+    margin-bottom: 15px;
+
+    font-weight: 700;
+
+    letter-spacing: 0.5px;
+
+    text-shadow:
+        0 4px 15px rgba(100,0,50,0.35);
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+}
+
+
+/* =========================
+   BUTTON
+========================= */
+
+button {
+    margin-top: 25px;
+
+    border: none;
+
+    padding: 15px 30px;
+
+    border-radius: 50px;
+
+    background: white;
+
+    color: #e83e73;
+
+    font-size: 17px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.25);
+
+    transition: 0.3s;
+
+    position: relative;
+
+    overflow: hidden;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+
+/* =========================
+   PHOTO
+========================= */
+
+.photo {
+    width: 230px;
+    height: 230px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 7px solid white;
+
+    box-shadow:
+        0 0 0 10px rgba(255,255,255,0.15),
+        0 15px 45px rgba(70,0,40,0.4);
+
+    animation:
+        photoAppear 1.5s ease,
+        photoGlow 2s infinite alternate;
+}
+
+
+/* FIRST PAGE PHOTO */
+
+.first-photo {
+    width: 170px;
+    height: 170px;
+
+    object-fit: cover;
+
+    border-radius: 50%;
+
+    border: 6px solid white;
+
+    box-shadow:
+        0 0 0 8px rgba(255,255,255,0.15),
+        0 10px 35px rgba(80,0,50,0.4);
+
+    animation:
+        photoAppear 1.5s ease,
+        photoGlow 2s infinite alternate;
+}
+
+
+@keyframes photoAppear {
+
+    from {
+        opacity: 0;
+        transform: scale(0) rotate(-180deg);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) rotate(0);
+    }
+}
+
+
+@keyframes photoGlow {
+
+    from {
+        box-shadow:
+            0 0 0 10px rgba(255,255,255,0.12),
+            0 15px 40px rgba(255,255,255,0.2);
+    }
+
+    to {
+        box-shadow:
+            0 0 0 18px rgba(255,255,255,0.08),
+            0 15px 55px rgba(255,255,255,0.55);
+    }
+}
+
+
+/* =========================
+   CAKE
+========================= */
+
+.cake {
+    font-size: 120px;
+
+    margin: 10px;
+
+    animation:
+        cakeBounce 1.5s infinite;
+}
+
+@keyframes cakeBounce {
+
+    0%,100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.cake.cut {
+    animation:
+        cakeCut 1s forwards;
+}
+
+@keyframes cakeCut {
+
+    0% {
+        transform: scale(1) rotate(0);
+    }
+
+    30% {
+        transform: scale(1.2) rotate(-5deg);
+    }
+
+    60% {
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    100% {
+        transform: scale(0.8) rotate(0);
+        opacity: 0.4;
+    }
+}
+
+
+/* =========================
+   LETTER
+========================= */
+
+.letter {
+    margin-top: 20px;
+
+    max-height: 50vh;
+
+    overflow-y: auto;
+
+    padding: 25px;
+
+    border-radius: 25px;
+
+    background: rgba(255,255,255,0.18);
+
+    line-height: 2;
+
+    font-size: 18px;
+
+    text-align: left;
+
+    animation: letterOpen 1.5s ease;
+}
+
+@keyframes letterOpen {
+
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =========================
+   FLOATING HEARTS
+========================= */
+
+.floating {
+    position: fixed;
+
+    bottom: -50px;
+
+    font-size: 25px;
+
+    animation: floatUp linear forwards;
+
+    pointer-events: none;
+
+    z-index: 10;
+}
+
+@keyframes floatUp {
+
+    from {
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    to {
+        transform:
+            translateY(-110vh)
+            rotate(360deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   STARS
+========================= */
+
+.star {
+    position: fixed;
+
+    color: white;
+
+    animation:
+        twinkle 2s infinite alternate;
+
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+
+    from {
+        opacity: 0.2;
+        transform: scale(0.6);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.3);
+    }
+}
+
+
+/* =========================
+   CONFETTI
+========================= */
+
+.confetti {
+    position: fixed;
+
+    width: 10px;
+    height: 15px;
+
+    top: -20px;
+
+    z-index: 50;
+
+    animation:
+        confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+
+    to {
+        transform:
+            translateY(110vh)
+            rotate(720deg);
+
+        opacity: 0;
+    }
+}
+
+
+/* =========================
+   FINAL HEART
+========================= */
+
+.big-heart {
+
+    font-size: 90px;
+
+    animation:
+        heartBeat 1s infinite;
+}
+
+@keyframes heartBeat {
+
+    0%,100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:500px) {
+
+    .card {
+        padding: 28px 18px;
+    }
+
+    .photo {
+        width: 190px;
+        height: 190px;
+    }
+
+    .first-photo {
+        width: 150px;
+        height: 150px;
+    }
+
+    .cake {
+        font-size: 90px;
+    }
+
+    p {
+        font-size: 16px;
+    }
+
+    .letter {
+        font-size: 16px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =================================
+     PAGE 1
+================================= -->
+
+<section class="page active" id="page1">
+
+    <div class="card">
+
+        <!-- DIDI'S PERSONAL PHOTO -->
+
+        <!-- IMPORTANT:
+             images folder must be beside this HTML file -->
+
+        <img
+            src="../images/didi.png"
+            class="first-photo"
+            alt="Didi"
+        >
+
+        <div style="font-size:60px; margin-top:10px;">
+            🎀
+        </div>
+
+        <h1>
+            Happy Birthday Didi! 🎂
+        </h1>
+
+        <p>
+            আজকের দিনটা একটু special... ❤️
+        </p>
+
+        <p>
+            কারণ আজ আমার প্রিয় দিদির Birthday! 🥹
+        </p>
+
+        <button onclick="nextPage(2)">
+            🎁 Start The Surprise
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     PAGE 2
+================================= -->
+
+<section class="page" id="page2">
+
+    <div class="card">
+
+        <h2>
+            Someone Very Special ❤️
+        </h2>
+
+        <img
+            src="../images/Didi.jpg"
+            class="photo"
+            alt="Didi"
+        >
+
+        <p style="margin-top:20px;">
+
+            এই মানুষটার হাসিটা যেন
+            সবসময় এমনই থাকে। 🌸
+
+        </p>
+
+        <p>
+
+            Happy Birthday To The
+            Most Amazing Didi! 🎂❤️
+
+        </p>
+
+        <button onclick="nextPage(3)">
+            Continue Surprise ✨
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     PAGE 3
+================================= -->
+
+<section class="page" id="page3">
+
+    <div class="card">
+
+        <h2>
+            🎂 Time To Cut The Cake!
+        </h2>
+
+        <div
+            id="cake"
+            class="cake"
+        >
+            🎂
+        </div>
+
+        <p id="cakeText">
+
+            আজকের Cake শুধু তোর জন্য! ❤️
+
+        </p>
+
+        <button
+            id="cakeButton"
+            onclick="cutCake()"
+        >
+            🔪 Cut The Cake
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     PAGE 4
+================================= -->
+
+<section class="page" id="page4">
+
+    <div class="card">
+
+        <div style="font-size:80px;">
+            💌
+        </div>
+
+        <h2>
+            One More Surprise...
+        </h2>
+
+        <p>
+
+            এত তাড়াতাড়ি Birthday Surprise
+            শেষ হয়ে যাবে নাকি? 😌❤️
+
+        </p>
+
+        <p style="margin-top:15px;">
+
+            তোর জন্য একটা ছোট্ট
+            <b>Surprise Letter</b> আছে। 💖
+
+        </p>
+
+        <button onclick="nextPage(5)">
+            💌 Open My Letter
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =================================
+     PAGE 5
+================================= -->
+
+<section class="page" id="page5">
+
+    <div class="card">
+
+        <div class="big-heart">
+            ❤️
+        </div>
+
+        <h2>
+            To My Dearest Didi
+        </h2>
+
+        <div class="letter">
+
+            <p>
+                Didi, ❤️
+            </p>
+
+            <p>
+                তুই শুধু আমার দিদি নও,
+                তুই আমার জীবনের এমন একজন মানুষ
+                যার কাছে আমি সবসময় নিজের মতো
+                থাকতে পারি। 🥹❤️
+            </p>
+
+            <p>
+                হয়তো সবসময় মুখে বলে উঠি না,
+                কিন্তু তুই আমার কাছে সত্যিই
+                অনেক বেশি Special। 🫶
+            </p>
+
+            <p>
+                ছোটবেলা থেকে আজ পর্যন্ত
+                তোর কাছ থেকে অনেক কিছু শিখেছি।
+                তোর বকা, তোর care,
+                তোর ছোট ছোট কথাগুলো—
+                সবকিছুই আমার কাছে অনেক
+                important। ❤️
+            </p>
+
+            <p>
+                জীবনে যতই বড় হয়ে যাই না কেন,
+                তুই সবসময় আমার কাছে
+                সেই প্রিয় দিদিই থাকবি। 🌸
+            </p>
+
+            <p>
+                আমি শুধু চাই,
+                তোর জীবনের প্রতিটা দিন
+                হাসিতে ভরে থাকুক।
+                তোর সব স্বপ্ন পূরণ হোক।
+                তুই সবসময় ভালো থাকিস। ✨
+
+                তাড়াতাড়ি কলকাতায় এই রান্না করে খাওয়া ,
+                বাবার রান্না খেয়ে হচ্ছে আমার 😪😫
+            </p>
+
+            <p>
+                কালতো দেখা হচ্ছে Birthday Treat টা দিয়ে দিস।
+                আর এখনও একটা বাকি আছে Treat,
+                ওটা বাড়িতে হবে ।😁🫶🏻
+            </p>
+
+
+            <p style="text-align:center; margin-top:20px;">
+
+                At Least I can say, I am lucky to have a sister like you. 🥹❤️
+
+                <br>
+
+                Stay Happy, Stay Blessed, Stay Healthy, Stay Well. 🌸
+
+                <br><br>
+
+                <b>
+                    Love You Always ❤️🫶
+                    <br>
+                    Love You ❤️
+                </b>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<script>
+
+/* =================================
+   PAGE CHANGE
+================================= */
+
+function nextPage(number) {
+
+    document
+        .querySelectorAll(".page")
+        .forEach(page => {
+
+            page.classList.remove("active");
+
+        });
+
+
+    document
+        .getElementById("page" + number)
+        .classList.add("active");
+
+
+    createHearts(15);
+
+
+    if(number === 2) {
+
+        setTimeout(() => {
+
+            createStars(20);
+
+        }, 500);
+
+    }
+
+
+    if(number === 5) {
+
+        setTimeout(() => {
+
+            createConfetti(80);
+
+        }, 500);
+
+    }
+
+}
+
+
+/* =================================
+   HEARTS
+================================= */
+
+function createHearts(amount) {
+
+    for(let i = 0; i < amount; i++) {
+
+        const heart =
+            document.createElement("div");
+
+        heart.className = "floating";
+
+        const hearts = [
+            "❤️",
+            "💖",
+            "💕",
+            "💗",
+            "💓",
+            "✨"
+        ];
+
+        heart.innerHTML =
+            hearts[
+                Math.floor(
+                    Math.random() *
+                    hearts.length
+                )
+            ];
+
+
+        heart.style.left =
+            Math.random() * 100 + "vw";
+
+
+        heart.style.fontSize =
+            (15 + Math.random() * 25)
+            + "px";
+
+
+        heart.style.animationDuration =
+            (4 + Math.random() * 4)
+            + "s";
+
+
+        document.body.appendChild(heart);
+
+
+        setTimeout(() => {
+
+            heart.remove();
+
+        }, 8000);
+
+    }
+
+}
+
+
+/* =================================
+   STARS
+================================= */
+
+function createStars(amount) {
+
+    for(let i = 0; i < amount; i++) {
+
+        const star =
+            document.createElement("div");
+
+        star.className = "star";
+
+        star.innerHTML = "✨";
+
+        star.style.left =
+            Math.random() * 100 + "vw";
+
+        star.style.top =
+            Math.random() * 100 + "vh";
+
+        star.style.fontSize =
+            (10 + Math.random() * 20)
+            + "px";
+
+        star.style.animationDelay =
+            Math.random() * 2 + "s";
+
+
+        document.body.appendChild(star);
+
+    }
+
+}
+
+
+/* =================================
+   CAKE CUT
+================================= */
+
+function cutCake() {
+
+    const cake =
+        document.getElementById("cake");
+
+    const text =
+        document.getElementById("cakeText");
+
+    const button =
+        document.getElementById("cakeButton");
+
+
+    cake.classList.add("cut");
+
+
+    text.innerHTML =
+        "🎉 Cake Cut! 🎉<br>" +
+        "আজকের দিনটা শুধু হাসি আর Happiness-এর! ❤️";
+
+
+    button.innerHTML =
+        "💌 Next Surprise";
+
+
+    button.onclick = function() {
+
+        nextPage(4);
+
+    };
+
+
+    createConfetti(100);
+
+    createHearts(30);
+
+}
+
+
+/* =================================
+   CONFETTI
+================================= */
+
+function createConfetti(amount) {
+
+    const symbols = [
+        "🎉",
+        "✨",
+        "💖",
+        "💕",
+        "🌸",
+        "⭐"
+    ];
+
+
+    for(let i = 0; i < amount; i++) {
+
+        const piece =
+            document.createElement("div");
+
+        piece.className = "confetti";
+
+        piece.innerHTML =
+            symbols[
+                Math.floor(
+                    Math.random() *
+                    symbols.length
+                )
+            ];
+
+
+        piece.style.left =
+            Math.random() * 100 + "vw";
+
+
+        piece.style.fontSize =
+            (12 + Math.random() * 20)
+            + "px";
+
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3)
+            + "s";
+
+
+        document.body.appendChild(piece);
+
+
+        setTimeout(() => {
+
+            piece.remove();
+
+        }, 5000);
+
+    }
+
+}
+
+
+/* =================================
+   START ANIMATION
+================================= */
+
+window.onload = function() {
+
+    createHearts(20);
+
+};
+
+</script>
+
+</body>
+</html>
